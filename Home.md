@@ -16,3 +16,38 @@ Os toolchains utilizados nesse ambiente de desenvolvimento, serão executados em
 
 Utilizando o editor de texto “nano” foi criado o pequeno código de teste em um arquivo <work_space>/main.c
 
+[main.c](https://github.com/JeffeApAlves/app_rb3/blob/master/app)
+
+### 2.1. Toolchain (x-tools)
+
+Através do comando abaixo dentro do diretório onde se encontra arquivo ‘main.c’ criado no passo anterior
+
+`arm-linux-rpi3-gcc <arquivos_codigo_fonte> -o <arquivo_de_saida>`
+
+### 2.2 Informações do arquivo de saída (resultado da compilação).
+
+`file <arquivo_de_saida>`
+
+`strings <arquivo_de_saida>`
+
+### 2.3 Executando o software na Raspberry
+
+Configurar o flag de execução do arquivo de saída
+
+`sudo chmod +x app`
+
+Com a raspberry(target) em uma mesma rede onde se encontra o computador host, onde está sendo feito a compilação.
+
+Enviar o arquivo utilizando o comando
+
+`rsync -avz <arquivo_de saida> <usuario_rb3>@<ip_da_rb3>:<deploy_path>`
+
+Abrir uma sessão ssh
+
+`ssh <usuario_rb3>@<ip_da_rb3>`
+
+Rodar a aplicação 
+
+`<deploy_path>/app`
+
+Utilizar a mesma sequencia para os demais toolchains
